@@ -52,4 +52,4 @@ Several Shimizu Rails repos share this machine's Postgres, and a generic `api_de
 
 ## Workflow
 
-Use the Shimizu PR workflow: an isolated worktree and branch per task, PRs into `main`, and CodeRabbit as the reviewer. Leon's standing preference is to merge ready PRs unless he says hold. Claim any local servers or browser tabs with `dev-lifecycle` and clean up only what you started.
+Use the Shimizu PR workflow: an isolated worktree and branch per task, PRs into `main`, and CodeRabbit as the reviewer. The lead (or the named merge owner) merges ready PRs under Leon's standing preference unless he says hold. Workers never merge. Claim any local servers or browser tabs with `dev-lifecycle` and clean up only what you started.
