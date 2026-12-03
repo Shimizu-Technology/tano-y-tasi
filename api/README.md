@@ -112,7 +112,7 @@ Set the following environment variables in Render (also documented in `.env.exam
 | `CLERK_AUTHORIZED_PARTIES` | Comma-separated frontend origins; required for admin access, HTTPS in production. |
 | `CLERK_JWKS_URL` | Optional HTTPS JWKS override, otherwise issuer + `/.well-known/jwks.json`. |
 | `ADMIN_EMAILS` | Comma-separated bootstrap allowlist of verified primary emails. |
-| `ADMIN_NOTIFICATION_EMAILS` | Comma-separated new-order and problem alert recipients; production uses `admin@shimizu-technology.com`. Absent uses active admins (the sign-in allowlist); an explicit empty value disables admin notices. |
+| `ADMIN_NOTIFICATION_EMAILS` | Comma-separated new-order and problem alert recipients; production uses `admin@shimizu-technology.com`. Absent sends to every provisioned active admin user (an `ADMIN_EMAILS` address that hasn't signed in yet isn't one); an explicit empty value disables admin notices. |
 | `RESEND_API_KEY` | Resend secret; required when email delivery is enabled. |
 | `MAILER_FROM_EMAIL` | Explicit verified sender: `Tåno + Tåsi <noreply@shimizu-technology.com>`. |
 | `MAILER_REPLY_TO` | Optional reply address. Defaults to `support@shimizu-technology.com`. |
