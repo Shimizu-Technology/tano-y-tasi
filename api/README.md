@@ -1,10 +1,10 @@
 # Tåno + Tåsi API
 
-Rails 8.1, Ruby 3.3.4, PostgreSQL 16. The shared interfaces are [API_CONTRACT.md](../docs/API_CONTRACT.md) and [ADMIN_API_CONTRACT.md](../docs/ADMIN_API_CONTRACT.md). No Redis or job worker is needed.
+Rails 8.1, Ruby 3.3.14, PostgreSQL 16. The shared interfaces are [API_CONTRACT.md](../docs/API_CONTRACT.md) and [ADMIN_API_CONTRACT.md](../docs/ADMIN_API_CONTRACT.md). No Redis or job worker is needed.
 
 ## Setup
 
-Use Ruby 3.3.4, install Bundler, then run `bundle install` inside `api/`. Copy `.env.example` to `.env`. Local Postgres uses `/tmp:5432` by default. Create only the two named databases if they do not already exist:
+Use Ruby 3.3.14, install Bundler, then run `bundle install` inside `api/`. Copy `.env.example` to `.env`. Local Postgres uses `/tmp:5432` by default. Create only the two named databases if they do not already exist:
 
 ```sh
 createdb -h /tmp tano_y_tasi_development
@@ -112,9 +112,10 @@ Set the following environment variables in Render (also documented in `.env.exam
 | `CLERK_AUTHORIZED_PARTIES` | Comma-separated frontend origins; required for admin access, HTTPS in production. |
 | `CLERK_JWKS_URL` | Optional HTTPS JWKS override, otherwise issuer + `/.well-known/jwks.json`. |
 | `ADMIN_EMAILS` | Comma-separated bootstrap allowlist of verified primary emails. |
-| `ADMIN_NOTIFICATION_EMAILS` | Optional comma-separated new-order recipients; absent uses active admins. An explicit empty value disables admin notices. |
+| `ADMIN_NOTIFICATION_EMAILS` | Comma-separated new-order and problem alert recipients; production uses `admin@shimizu-technology.com`. Absent sends to every provisioned active admin user (an `ADMIN_EMAILS` address that hasn't signed in yet isn't one); an explicit empty value disables admin notices. |
 | `RESEND_API_KEY` | Resend secret; required when email delivery is enabled. |
-| `MAILER_FROM_EMAIL` | Explicit verified sender, e.g. `Tåno + Tåsi <orders@shimizu-technology.com>`. |
+| `MAILER_FROM_EMAIL` | Explicit verified sender: `Tåno + Tåsi <noreply@shimizu-technology.com>`. |
+| `MAILER_REPLY_TO` | Optional reply address. Defaults to `support@shimizu-technology.com`. |
 | `EMAIL_DELIVERY_ENABLED` | Explicit boolean; blueprint defaults to `false` and records `skipped` until enabled. |
 | `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` | Secret IAM credentials for presigning product image uploads. The user only needs `s3:PutObject` on `products/*`. |
 | `AWS_REGION`, `AWS_S3_BUCKET` | `ap-southeast-1`, `tano-y-tasi-media`. They also set which image URLs are accepted. Missing values return `503 storage_unavailable` on upload; boot is unaffected. |

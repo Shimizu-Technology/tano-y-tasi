@@ -8,7 +8,7 @@ A custom storefront for Tåno y Tåsi, a Guam/Chamorro puzzle and lifestyle bran
 
 ## Structure
 
-- `api/`: Rails 8 API (Ruby 3.3.4, PostgreSQL 16). RSpec, RuboCop (rails-omakase), Brakeman, bundler-audit.
+- `api/`: Rails 8 API (Ruby 3.3.14, PostgreSQL 16). RSpec, RuboCop (rails-omakase), Brakeman, bundler-audit.
 - `web/`: React 19 + Vite + TypeScript + Tailwind CSS v4. Vitest + Testing Library, Playwright for browser smoke tests, ESLint.
 - `web/public/images/`: optimized derivatives of Christian's artwork. The originals live in the gitignored `design-source/` folder in Leon's main checkout only.
 
@@ -52,4 +52,4 @@ Several Shimizu Rails repos share this machine's Postgres, and a generic `api_de
 
 ## Workflow
 
-Use the Shimizu PR workflow: an isolated worktree and branch per task, PRs into `main`, and CodeRabbit as the reviewer. Leon's standing preference is to merge ready PRs unless he says hold. Claim any local servers or browser tabs with `dev-lifecycle` and clean up only what you started.
+Use the Shimizu PR workflow: an isolated worktree and branch per task, PRs into `main`, and CodeRabbit as the reviewer. The lead (or the named merge owner) merges ready PRs under Leon's standing preference unless he says hold. Workers never merge. Claim any local servers or browser tabs with `dev-lifecycle` and clean up only what you started.
