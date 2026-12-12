@@ -125,7 +125,17 @@ function Footer() {
       <div className="footer-bottom">
         <span>© {new Date().getFullYear()} TÅNO + TÅSI</span>
         <span>ISLAND SUPPLY CO.</span>
-        <span>13.4443° N, 144.7937° E</span>
+        <span className="footer-coords">13.4443° N, 144.7937° E</span>
+        <span className="footer-credit">
+          BUILT BY{" "}
+          <a
+            href="https://shimizu-technology.com/?utm_source=tano-y-tasi&utm_medium=referral&utm_campaign=site-credit"
+            target="_blank"
+            rel="noopener"
+          >
+            SHIMIZU TECHNOLOGY
+          </a>
+        </span>
       </div>
     </footer>
   );
