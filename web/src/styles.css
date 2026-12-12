@@ -508,8 +508,22 @@ main:focus {
   font-size: 12px;
   letter-spacing: 0.08em;
 }
-.footer-bottom span:last-child {
+.footer-bottom .footer-coords,
+.footer-bottom .footer-credit {
   color: var(--color-ink-muted);
+}
+.footer-credit a {
+  display: inline-block;
+  padding-block: 14px;
+  margin-block: -14px;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  text-underline-offset: 4px;
+}
+.footer-credit a:hover {
+  color: var(--color-ink);
+  text-decoration-color: currentColor;
 }
 dialog {
   padding: 0;
