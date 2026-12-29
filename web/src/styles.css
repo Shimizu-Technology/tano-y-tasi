@@ -15,6 +15,7 @@
   --font-sans: "Archivo Variable", sans-serif;
 }
 :root {
+  --screen-h: 100svh;
   font-family: var(--font-sans);
   color: var(--color-ink);
   background: var(--color-paper);
@@ -256,7 +257,7 @@ button.text-link {
   opacity: 0.7;
 }
 main {
-  min-height: calc(100svh - 56px);
+  min-height: calc(var(--screen-h, 100svh) - 56px);
   display: flow-root;
 }
 main:focus {
@@ -1241,7 +1242,7 @@ dd {
   flex-shrink: 0;
 }
 .loading-layout {
-  min-height: calc(100svh - 56px);
+  min-height: calc(var(--screen-h, 100svh) - 56px);
 }
 .skeleton {
   background: var(--color-line);

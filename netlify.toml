@@ -1,4 +1,6 @@
 [build]
+  # Only skip production when both revisions are known and frontend inputs match.
+  ignore = '[ "$CONTEXT" = production ] && [ -n "$CACHED_COMMIT_REF" ] && [ -n "$COMMIT_REF" ] && [ "$CACHED_COMMIT_REF" != "$COMMIT_REF" ] && git diff --quiet "$CACHED_COMMIT_REF" "$COMMIT_REF" -- ":(top)web/" ":(top)netlify.toml" ":(top)package*.json" ":(top).npmrc" ":(top).nvmrc" ":(top).node-version" ":(top)shared/" ":(top)packages/" ":(top)netlify/" ":(top)scripts/"'
   base = "web"
   command = "npm ci && npm run build && npm run check:dist"
   publish = "dist"

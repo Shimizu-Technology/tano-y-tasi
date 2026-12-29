@@ -1,9 +1,10 @@
 import { ArrowDown, ArrowRight } from "lucide-react";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import { Emblem } from "../components/Emblem";
 import { NotifyDialog } from "../components/NotifyDialog";
 import { dropStatus } from "../pages/Home";
+import { useScreenHeight } from "../screenHeight";
 import { useReducedMotion } from "../useReducedMotion";
 import { useStoreSettings } from "../useStore";
 import { dropItems, dropNumber } from "../utils";
@@ -16,14 +17,6 @@ import "./puzzle.css";
 
 type Drop = NonNullable<Storefront["featured_drop"]>;
 const MAP_SLUG = "guahan-sunset-map";
-// A short landscape phone has no room to pin the puzzle; it gets the finished map instead.
-const roomy = "(min-height: 560px)";
-const subscribeRoomy = (onChange: () => void) => {
-  const media = window.matchMedia?.(roomy);
-  media?.addEventListener("change", onChange);
-  return () => media?.removeEventListener("change", onChange);
-};
-const useRoomy = () => useSyncExternalStore(subscribeRoomy, () => window.matchMedia?.(roomy).matches ?? true, () => true);
 // Device pixels are capped: sharper than this costs memory without a visible gain.
 const pixelRatio = () => Math.min(2, Math.max(1, window.devicePixelRatio || 1));
 // Wheel steps jump; the drawn progress follows the scroll with this time constant.
@@ -172,7 +165,7 @@ function findMap(drop: Drop | null, core: Product[]) {
 export function PuzzleHero({ drop, core }: { drop: Drop | null; core: Product[] }) {
   const brand = useStoreSettings();
   const reduced = useReducedMotion();
-  const tall = useRoomy();
+  const tall = useScreenHeight() >= 560;
   const [notify, setNotify] = useState(false);
   const section = useRef<HTMLElement>(null);
   const sticky = useRef<HTMLDivElement>(null);
