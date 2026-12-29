@@ -6,6 +6,9 @@ import "./styles.css";
 import { router } from "./routes";
 import { restoreInitialData } from "./api";
 import { capturePageview, initAnalytics } from "./lib/analytics";
+import { trackScreenHeight } from "./screenHeight";
+
+trackScreenHeight();
 const client = new QueryClient({
   defaultOptions: { queries: { retry: 1, staleTime: 15_000, refetchOnWindowFocus: true } },
 });

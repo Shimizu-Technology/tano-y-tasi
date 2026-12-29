@@ -25,6 +25,28 @@ const painted = (page: Page, layer: number) => page.locator(".puzzle-canvas canv
 });
 const activeChapter = (page: Page) => page.locator(".puzzle-chapter[data-active]");
 
+test("toolbar resizes preserve the pinned map until the layout width changes", async ({ page }, info) => {
+  test.skip(info.project.name !== "mobile");
+  await open(page);
+  await expect(hero(page)).toHaveAttribute("data-mode", "live");
+  const stage = page.locator(".puzzle-sticky");
+  const initial = await hero(page).boundingBox();
+  await page.setViewportSize({ width: 390, height: 745 });
+  await expect(stage).toHaveCSS("height", "788px");
+  expect(await hero(page).boundingBox()).toEqual(initial);
+  await page.setViewportSize({ width: 844, height: 390 });
+  await expect(hero(page)).toHaveAttribute("data-mode", "still");
+  // Rotate back while typing, then dismiss the keyboard without leaving the field.
+  await page.evaluate(() => document.body.appendChild(document.createElement("input")).focus({ preventScroll: true }));
+  await page.setViewportSize({ width: 390, height: 420 });
+  await expect(page.locator("html")).toHaveCSS("--screen-h", "420px");
+  await page.setViewportSize({ width: 390, height: 664 });
+  await expect(stage).toHaveCSS("height", "608px");
+  await page.waitForTimeout(400);
+  await page.setViewportSize({ width: 390, height: 745 });
+  await expect(stage).toHaveCSS("height", "608px");
+});
+
 test("the first screen says what the brand is, shows the map in pieces and the way to shop", async ({ page }, info) => {
   await open(page);
   await expect(hero(page)).toHaveAttribute("data-mode", "live");
