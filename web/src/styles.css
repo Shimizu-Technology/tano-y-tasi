@@ -15,6 +15,7 @@
   --font-sans: "Archivo Variable", sans-serif;
 }
 :root {
+  --screen-h: 100svh;
   font-family: var(--font-sans);
   color: var(--color-ink);
   background: var(--color-paper);

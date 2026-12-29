@@ -9,16 +9,27 @@ const listeners = new Set<() => void>();
 export function trackScreenHeight() {
   const root = document.documentElement;
   const touch = navigator.maxTouchPoints > 0 || matchMedia("(pointer: coarse)").matches;
-  let retry = 0;
+  let rotatingWithKeyboard = false;
+  let timer = 0;
+  function settle() {
+    if (!rotatingWithKeyboard) return;
+    clearTimeout(timer);
+    timer = window.setTimeout(() => { rotatingWithKeyboard = false; }, 350);
+  }
   function measure() {
     const nextWidth = root.clientWidth;
     const nextHeight = root.clientHeight;
     if (!nextWidth || nextHeight < 200 || document.hidden) return;
-    if (width === nextWidth && (touch || height === nextHeight)) return;
-    if (touch && width) {
-      if (window.visualViewport && window.visualViewport.scale !== 1) return;
-      // Don't remember the keyboard's reduced height after a rotation.
-      if (document.activeElement?.matches("input, textarea, [contenteditable=true]") || retry) return;
+    if ((window.visualViewport?.scale ?? 1) > 1.01) return;
+    if (width === nextWidth) {
+      if (height === nextHeight || (touch && !rotatingWithKeyboard)) return;
+      // Dismissing a keyboard can leave focus in the field. Follow the
+      // height through its closing animation, then freeze the new layout.
+      if (nextHeight > height) settle();
+    } else {
+      clearTimeout(timer);
+      const field = document.activeElement;
+      rotatingWithKeyboard = touch && !!(field?.matches("input, textarea") || (field instanceof HTMLElement && field.isContentEditable));
     }
     width = nextWidth;
     height = nextHeight;
@@ -35,14 +46,7 @@ export function trackScreenHeight() {
   window.visualViewport?.addEventListener("resize", measure);
   window.addEventListener("pageshow", measure);
   document.addEventListener("visibilitychange", measure);
-  document.addEventListener("focusout", () => {
-    if (width === root.clientWidth) return;
-    clearTimeout(retry);
-    retry = window.setTimeout(() => {
-      retry = 0;
-      measure();
-    }, 350);
-  });
+  document.addEventListener("focusout", settle);
 }
 
 function subscribe(notify: () => void) {
